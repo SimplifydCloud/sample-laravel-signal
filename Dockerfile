@@ -1,5 +1,5 @@
 FROM composer:2 AS composer
-FROM php:8.4-apache-bookworm AS runtime
+FROM php:8.6-apache-bookworm AS runtime
 RUN apt-get update && apt-get install -y --no-install-recommends libpq-dev libonig-dev libxml2-dev unzip \
     && docker-php-ext-install pdo_pgsql pdo_mysql mbstring dom \
     && sed -i 's/Listen 80$/Listen 8080/' /etc/apache2/ports.conf \
